@@ -16,4 +16,22 @@ class Controller:
         * Numero di Collegamenti
         * Lista di Collegamenti che superano l'importo indicato come soglia
         """
-        # TODO
+        try:
+            importo_inserito = float(self._view.importo_medio_minimo.value)
+
+        except ValueError:
+            self._view.show_alert("Bisogna inserire un numero")
+            return
+
+        self._model.costruisci_grafo(importo_inserito)
+
+        self._view.lista_visualizzazione.controls.clear()
+        self._view.lista_visualizzazione.controls.append(ft.Text(f"Numero di filiali: {self._model.get_num_nodes()}"))
+        self._view.lista_visualizzazione.controls.append(ft.Text(f"Numero di collegamenti: {self._model.get_num_edges()}"))
+
+        i = 1
+        for f1, f2, dati in self._model.get_all_edges():
+            self._view.lista_visualizzazione.controls.append(ft.Text(f"{i}) {f1} -> {f2} - Importo medio: € {dati['weight']:.2f}"))
+            i += 1
+
+        self._view.update()
